@@ -108,7 +108,8 @@ To just enable IPV6, type:
 
 The storage at fast mount space (/scratch/)
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-There is a fast mount space mounted as /scratch/ which provides high speed I/O. This speeds up the physics researches which have large input files and require fast accessing speed. The files under /scratch is for short term analyzing and not meant for long term storage. The data under /scratch should have a backup under the storage system if it is important.
+The shared ``/scratch`` filesystem provides fast I/O for analyses that read or write large files.
+Keep a separate backup of important data stored there.
 
 The files under /scratch can be accessed both through the mounting point /scratch and xrootd. The xrootd server for /scratch is
 

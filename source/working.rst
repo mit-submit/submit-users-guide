@@ -37,7 +37,7 @@ If you are using xrootd for the first time, you will need to be added to the map
 Be aware of your own data
 ~~~~~~~~~~~~~~~~~~~~~~~~~
 
-Remove files you no longer need from your SubMIT storage areas. Use ``/scratch`` for temporary files and keep a separate copy of anything you will need later.
+Remove files you no longer need from your SubMIT storage areas. Use ``/scratch`` for workloads that need fast I/O.
 
 Software environments
 ~~~~~~~~~~~~~~~~~~~~~
