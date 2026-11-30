@@ -13,14 +13,15 @@ The submit machines are powerful servers. However, if your jobs will take longer
 Avoid massive parallel access of a single file
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-If you try to access a single file from multiple processes at the same time, there will be issues on the machine hosting that file. Design your workflow to spread your requests over several files or simply make the access sequential for each file.
+When many jobs read the same file at once, they compete for I/O bandwidth. Where possible, divide the input files among jobs or stagger reads of a shared file.
 
-To increase the possible bandwidth to a single file use the mass storage (hadoop) that has some file spreading mechanisms built in.
+.. _do-not-directly-write-to-hadoop-spaces:
 
-Do not directly write to hadoop spaces
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+Remote transfers to Ceph storage
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-For remote transfers to SubMIT Ceph storage (``/ceph/submit/data``), use ``xrdcp`` or ``gfal-copy`` with the shared hostname.
+On SubMIT nodes, you can access your Ceph files under ``/ceph/submit/data``.
+For remote transfers, use ``xrdcp`` or ``gfal-copy`` with the shared hostname.
 In these examples, replace ``a/attila`` with the first letter of your SubMIT username and your username.
 
 .. code-block:: sh
@@ -36,7 +37,7 @@ If you are using xrootd for the first time, you will need to be added to the map
 Be aware of your own data
 ~~~~~~~~~~~~~~~~~~~~~~~~~
 
-You are given storage spaces on SubMIT that you are in charge of. Make sure to keep these areas clean and remove data that is no longer needed. Keep in mind that the hadoop storage is scratch for SubMIT users.
+Remove files you no longer need from your SubMIT storage areas. Use ``/scratch`` for temporary files and keep a separate copy of anything you will need later.
 
 Software environments
 ~~~~~~~~~~~~~~~~~~~~~
