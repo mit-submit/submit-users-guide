@@ -189,8 +189,47 @@ In addition to the areas above, you have the ability to create a personal webpag
 
   mkdir $HOME/public_html
 
-Once that is created, you can now access your personal webpage after inserting your username in \http://submit.mit.edu/~<username>/.
+Visit ``https://submit.mit.edu/~<username>/``, replacing ``<username>`` with your SubMIT username.
 You can customize the appearance and content of your webpage for example by adding the `index.php <https://github.com/mit-submit/submit-examples/blob/main/php-plots/index.php>`_ file inside the public_html directory or subdirectory to see previews of .png files. 
+
+Restricting a folder with MIT Touchstone
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+To share a folder with members of a SubMIT Unix group, create a file named
+``.htaccess`` inside that folder. For example, put the following in
+``~/public_html/CMS/.htaccess`` to allow only MIT users in the ``submit-cms``
+group. For another group, replace ``submit-cms`` with its Unix group name.
+
+.. code-block:: apache
+
+   <IfModule mod_shib>
+       AuthType shibboleth
+       ShibRequestSetting requireSession 1
+       <RequireAll>
+           Require shib-attr eppn ~ ^[^@]+@mit[.]edu$
+           Require submit-unix-group submit-cms
+       </RequireAll>
+   </IfModule>
+   <IfModule !mod_shib>
+       Require all denied
+   </IfModule>
+   <IfModule headers_module>
+       Header always set Cache-Control "private, no-store"
+   </IfModule>
+
+To share with specific MIT users, replace both ``Require`` lines inside
+``<RequireAll>`` with the single line below. Substitute each person's MIT
+Kerberos ID followed by ``@mit.edu``, separating entries with spaces.
+
+.. code-block:: apache
+
+   Require shib-attr eppn user1@mit.edu user2@mit.edu user3@mit.edu
+
+Visitors can open ``https://submit.mit.edu/~<username>/CMS/`` or a direct link
+to a file inside it. Both require a Touchstone session and check the access
+rule you chose. The ``!mod_shib`` block denies access if the web server lacks
+Shibboleth. The cache header tells browsers and proxies to avoid storing
+responses from this folder.
 
 Tips when coming from another cluster
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
