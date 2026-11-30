@@ -13,29 +13,29 @@ The submit machines are powerful servers. However, if your jobs will take longer
 Avoid massive parallel access of a single file
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-If you try to access a single file from multiple processes at the same time, there will be issues on the machine hosting that file. Design your workflow to spread your requests over several files or simply make the access sequential for each file.
+When many jobs read the same file at once, they compete for I/O bandwidth. Where possible, divide the input files among jobs or stagger reads of a shared file.
 
-To increase the possible bandwidth to a single file use the mass storage (hadoop) that has some file spreading mechanisms built in.
+Remote transfers to Ceph storage
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-Do not directly write to hadoop spaces
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-Users will have a significant amount of scratch space available to them through hadoop. Users should store large files here rather than in the /home or /work spaces. However, users need to be careful how to transfer files to this space as they should be transferred through gfal or xrootd rather than being transferred directly using the standard linux *cp* command at */ceph/submit/data/*. Good use examples are shown below.
+On SubMIT nodes, you can access your Ceph files under ``/ceph/submit/data``.
+For remote transfers, use ``xrdcp`` or ``gfal-copy`` with the shared hostname.
+In these examples, replace ``a/attila`` with the first letter of your SubMIT username and your username.
 
 .. code-block:: sh
 
      # Use xrootd directly for fast IO
-     xrdcp out.root root://submit50.mit.edu://username/out.root
+     xrdcp out.root root://submit-xrootd.mit.edu:1094//data/user/a/attila/out.root
 
      # Or through gfal
-     gfal-copy file://`pwd`/out.root root://submit50.mit.edu:1094/username/out.root
+     gfal-copy "file://$PWD/out.root" root://submit-xrootd.mit.edu:1094//data/user/a/attila/out.root
 
 If you are using xrootd for the first time, you will need to be added to the mapping. Please, contact submit-help via email (submit-help@mit.edu) to be added.
 
 Be aware of your own data
 ~~~~~~~~~~~~~~~~~~~~~~~~~
 
-You are given storage spaces on SubMIT that you are in charge of. Make sure to keep these areas clean and remove data that is no longer needed. Keep in mind that the hadoop storage is scratch for SubMIT users.
+Remove files you no longer need from your SubMIT storage areas. Use ``/scratch`` for workloads that need fast I/O.
 
 Software environments
 ~~~~~~~~~~~~~~~~~~~~~
