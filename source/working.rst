@@ -15,8 +15,6 @@ Avoid massive parallel access of a single file
 
 When many jobs read the same file at once, they compete for I/O bandwidth. Where possible, divide the input files among jobs or stagger reads of a shared file.
 
-.. _do-not-directly-write-to-hadoop-spaces:
-
 Remote transfers to Ceph storage
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
